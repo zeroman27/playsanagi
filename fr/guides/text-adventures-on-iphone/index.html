@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Aventures textuelles sur iPhone : Zork, Twine, QSP</title>
+<meta name="description" content="Quelle app gratuite ouvre quel jeu textuel : Z-code façon Zork, Twine, QSP et Quest dans Sanagi, TADS dans Frotz. Un guide fichier par fichier, hors ligne.">
+<link rel="canonical" href="https://playsanagi.com/fr/guides/text-adventures-on-iphone/">
+<link rel="alternate" hreflang="en" href="https://playsanagi.com/guides/text-adventures-on-iphone/">
+<link rel="alternate" hreflang="ru" href="https://playsanagi.com/ru/guides/text-adventures-on-iphone/">
+<link rel="alternate" hreflang="uk" href="https://playsanagi.com/uk/guides/text-adventures-on-iphone/">
+<link rel="alternate" hreflang="de" href="https://playsanagi.com/de/guides/text-adventures-on-iphone/">
+<link rel="alternate" hreflang="es" href="https://playsanagi.com/es/guides/text-adventures-on-iphone/">
+<link rel="alternate" hreflang="fr" href="https://playsanagi.com/fr/guides/text-adventures-on-iphone/">
+<link rel="alternate" hreflang="it" href="https://playsanagi.com/it/guides/text-adventures-on-iphone/">
+<link rel="alternate" hreflang="pt-BR" href="https://playsanagi.com/pt/guides/text-adventures-on-iphone/">
+<link rel="alternate" hreflang="vi" href="https://playsanagi.com/vi/guides/text-adventures-on-iphone/">
+<link rel="alternate" hreflang="ja" href="https://playsanagi.com/ja/guides/text-adventures-on-iphone/">
+<link rel="alternate" hreflang="ko" href="https://playsanagi.com/ko/guides/text-adventures-on-iphone/">
+<link rel="alternate" hreflang="zh-Hans" href="https://playsanagi.com/zh-hans/guides/text-adventures-on-iphone/">
+<link rel="alternate" hreflang="zh-Hant" href="https://playsanagi.com/zh-hant/guides/text-adventures-on-iphone/">
+<link rel="alternate" hreflang="x-default" href="https://playsanagi.com/guides/text-adventures-on-iphone/">
+<meta name="apple-itunes-app" content="app-id=6845595642, affiliate-data=pt=128848143&amp;ct=web-textgames&amp;mt=8">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Sanagi">
+<meta property="og:title" content="Aventures textuelles sur iPhone : Zork, Twine, QSP">
+<meta property="og:description" content="Quelle app gratuite ouvre quel jeu textuel : Z-code façon Zork, Twine, QSP et Quest dans Sanagi, TADS dans Frotz. Un guide fichier par fichier, hors ligne.">
+<meta property="og:url" content="https://playsanagi.com/fr/guides/text-adventures-on-iphone/">
+<meta property="og:image" content="https://playsanagi.com/assets/img/og-fr.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Aventures textuelles sur iPhone : Zork, Twine, QSP">
+<meta property="og:locale" content="fr_FR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="../../../assets/img/icon.png">
+<link rel="apple-touch-icon" href="../../../assets/img/icon.png">
+<link rel="stylesheet" href="../../../assets/site.css">
+<link rel="stylesheet" href="../../../assets/pages.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Sanagi", "item": "https://playsanagi.com/fr/"}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": "https://playsanagi.com/fr/guides/"}, {"@type": "ListItem", "position": 3, "name": "Comment jouer aux aventures textuelles sur iPhone", "item": "https://playsanagi.com/fr/guides/text-adventures-on-iphone/"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Existe-t-il un lecteur QSP pour iPhone ?", "acceptedAnswer": {"@type": "Answer", "text": "Sanagi lit les jeux .qsp sur iPhone et iPad, hors ligne et gratuitement. Certains jeux écrits pour QSP 5.7 ou antérieur ne démarrent pas."}}, {"@type": "Question", "name": "Puis-je jouer à Zork sur iPhone ?", "acceptedAnswer": {"@type": "Answer", "text": "Oui, gratuitement, dans Sanagi ou dans Frotz, une app d’un autre développeur. Les deux ouvrent son fichier d’histoire, .z3. Les étapes sont plus haut."}}, {"@type": "Question", "name": "Sanagi est-elle gratuite ?", "acceptedAnswer": {"@type": "Answer", "text": "Oui. Trouver, télécharger et jouer est gratuit, sans publicité ni compte. Sanagi Pro est un achat facultatif qui ajoute Modifier le jeu, la traduction, la vitesse accélérée et d’autres icônes d’app."}}, {"@type": "Question", "name": "Sanagi peut-elle traduire une histoire ?", "acceptedAnswer": {"@type": "Answer", "text": "Oui, les histoires Twine et autres histoires HTML, directement sur l’iPhone. Les jeux où l’on tape des commandes ne peuvent pas être traduits. La traduction est une fonction Pro et marche hors ligne une fois la langue téléchargée."}}, {"@type": "Question", "name": "Est-ce que ça marche sur iPad ?", "acceptedAnswer": {"@type": "Answer", "text": "Oui, sur iPhone et iPad avec iOS 26 ou iPadOS 26 et plus récent."}}]}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Aller au contenu</a>
+<header class="bar">
+<a class="brand" href="../../../fr/" aria-label="Sanagi, page d’accueil"><img src="../../../assets/img/icon.webp" width="32" height="32" alt="">Sanagi</a>
+<nav class="links" aria-label="Menu"><a href="../../../fr/features/">Fonctions</a><a href="../../../fr/engines/">Moteurs</a><a href="../../../fr/pro/">Pro et prix</a><a href="../../../fr/games/">Jeux gratuits</a><a href="../../../fr/guides/" aria-current=page>Guides</a><a href="../../../fr/support/">Aide</a></nav>
+<details class="lang"><summary aria-label="Langue"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19M12 2.5c3.5 3 3.5 16 0 19M12 2.5c-3.5 3-3.5 16 0 19"/></svg></summary><nav aria-label="Langue"><a href="../../../guides/text-adventures-on-iphone/" hreflang="en" lang="en">English</a><a href="../../../ru/guides/text-adventures-on-iphone/" hreflang="ru" lang="ru">Русский</a><a href="../../../uk/guides/text-adventures-on-iphone/" hreflang="uk" lang="uk">Українська</a><a href="../../../de/guides/text-adventures-on-iphone/" hreflang="de" lang="de">Deutsch</a><a href="../../../es/guides/text-adventures-on-iphone/" hreflang="es" lang="es">Español</a><a href="../../../fr/guides/text-adventures-on-iphone/" hreflang="fr" lang="fr" aria-current=true>Français</a><a href="../../../it/guides/text-adventures-on-iphone/" hreflang="it" lang="it">Italiano</a><a href="../../../pt/guides/text-adventures-on-iphone/" hreflang="pt-BR" lang="pt-BR">Português</a><a href="../../../vi/guides/text-adventures-on-iphone/" hreflang="vi" lang="vi">Tiếng Việt</a><a href="../../../ja/guides/text-adventures-on-iphone/" hreflang="ja" lang="ja">日本語</a><a href="../../../ko/guides/text-adventures-on-iphone/" hreflang="ko" lang="ko">한국어</a><a href="../../../zh-hans/guides/text-adventures-on-iphone/" hreflang="zh-Hans" lang="zh-Hans">简体中文</a><a href="../../../zh-hant/guides/text-adventures-on-iphone/" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a></nav></details>
+<details class="menu"><summary aria-label="Menu"><i></i></summary><nav aria-label="Menu"><a href="../../../fr/features/">Fonctions</a><a href="../../../fr/engines/">Moteurs</a><a href="../../../fr/pro/">Pro et prix</a><a href="../../../fr/games/">Jeux gratuits</a><a href="../../../fr/guides/" aria-current=page>Guides</a><a href="../../../fr/support/">Aide</a></nav></details>
+<a class="get" href="https://apps.apple.com/app/apple-store/id6845595642?pt=128848143&amp;ct=web-textgames&amp;mt=8">Obtenir</a>
+</header>
+<main id="main">
+<section class="hi small" data-tone="coral"><div class="hi-in"><div class="hi-text"><p class="over"><a href="../">← Tous les guides</a></p><h1>Comment jouer aux aventures textuelles sur iPhone</h1><p class="lead">Cela dépend du fichier. Les jeux Twine, QSP et Quest s’ouvrent dans Sanagi, tout comme Zork et d’autres classiques où l’on tape des commandes, s’il s’agit de fichiers Z-code, Glulx ou Hugo. Pour les jeux créés avec TADS, prenez <a href="https://apps.apple.com/app/id287653015">Frotz</a>. Les deux apps sont gratuites et marchent hors ligne. Si vous voulez juste une bonne lecture, l’onglet Jeux de Sanagi propose plus de 300 histoires gratuites à télécharger.</p><p class="cta "><a class="btn" href="https://apps.apple.com/app/apple-store/id6845595642?pt=128848143&amp;ct=web-textgames&amp;mt=8">Sanagi, gratuite sur l’App Store</a><span class="need">iPhone et iPad, iOS 26 ou plus</span></p></div>
+<div class="hi-rc look"><svg class="rc" id="rc" viewBox="0 0 400 500" aria-hidden="true" focusable="false">
+<defs><linearGradient id="rc-fur" x1="0" y1="0" x2=".6" y2="1"><stop offset="0" stop-color="#B9BBCB"/><stop offset="1" stop-color="#747489"/></linearGradient><linearGradient id="rc-denim" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5F8FE0"/><stop offset="1" stop-color="#2C4A94"/></linearGradient><clipPath id="rc-tail"><path d="M242 408C320 430 372 392 372 330C372 286 340 262 318 286C300 306 326 330 304 350C288 366 262 362 240 360Z"/></clipPath></defs>
+<ellipse class="rc-shadow" cx="200" cy="480" rx="100" ry="11" fill="#0A0618" opacity=".28"/>
+<g class="rc-body">
+<g class="rc-tail"><path d="M242 408C320 430 372 392 372 330C372 286 340 262 318 286C300 306 326 330 304 350C288 366 262 362 240 360Z" fill="url(#rc-fur)"/><g clip-path="url(#rc-tail)" stroke="#39313F" stroke-width="19" fill="none"><path d="M300 292L380 268M306 326L388 324M296 350L366 392M268 352L288 430"/></g><path d="M242 408C320 430 372 392 372 330C372 286 340 262 318 286C300 306 326 330 304 350C288 366 262 362 240 360Z" fill="none" stroke="#2B2233" stroke-width="5" stroke-linejoin="round"/></g>
+<g class="rc-leg-l"><g transform="translate(163 0) scale(-1 1)">
+<path d="M-24 380H24L22 440H-22Z" fill="url(#rc-denim)" stroke="#2B2233" stroke-width="4.5"/>
+<path d="M-25 428H23C25 442 47 446 47 466V474H-26Z" fill="#8A5237" stroke="#2B2233" stroke-width="4.5" stroke-linejoin="round"/>
+<rect x="-29" y="466" width="79" height="12" rx="6" fill="#3B2430" stroke="#2B2233" stroke-width="4"/><path d="M-12 438h26M-10 449h28" stroke="#FFF" stroke-width="4" opacity=".7" stroke-linecap="round"/>
+</g></g><g class="rc-leg-r"><g transform="translate(237 0) scale(1 1)">
+<path d="M-24 380H24L22 440H-22Z" fill="url(#rc-denim)" stroke="#2B2233" stroke-width="4.5"/>
+<path d="M-25 428H23C25 442 47 446 47 466V474H-26Z" fill="#8A5237" stroke="#2B2233" stroke-width="4.5" stroke-linejoin="round"/>
+<rect x="-29" y="466" width="79" height="12" rx="6" fill="#3B2430" stroke="#2B2233" stroke-width="4"/><path d="M-12 438h26M-10 449h28" stroke="#FFF" stroke-width="4" opacity=".7" stroke-linecap="round"/>
+</g></g>
+<path d="M136 268C126 316 124 370 134 408C160 424 240 424 266 408C276 370 274 316 264 268Z" fill="url(#rc-fur)" stroke="#2B2233" stroke-width="5"/>
+<path d="M150 318H250L268 356C272 380 270 396 266 408C240 424 160 424 134 408C130 396 128 380 132 356Z" fill="url(#rc-denim)" stroke="#2B2233" stroke-width="5" stroke-linejoin="round"/>
+<path d="M154 322L146 270M246 322L254 270" stroke="#2B2233" stroke-width="21"/><path d="M154 322L146 270M246 322L254 270" stroke="#4A76C9" stroke-width="13"/>
+<circle cx="156" cy="326" r="8" fill="#FFD25A" stroke="#2B2233" stroke-width="3.5"/><circle cx="244" cy="326" r="8" fill="#FFD25A" stroke="#2B2233" stroke-width="3.5"/>
+<path d="M170 342H230V372Q200 386 170 372Z" fill="#3C62B4" stroke="#2B2233" stroke-width="4"/><path d="M175 349H225" stroke="#F7D488" stroke-width="2.5" stroke-dasharray="6 5"/>
+<g transform="rotate(9 214 342)"><rect x="210" y="306" width="8" height="38" fill="#C9D4EC" stroke="#2B2233" stroke-width="3"/><rect x="205" y="318" width="18" height="28" rx="5" fill="#F0574A" stroke="#2B2233" stroke-width="3.5"/></g>
+<path d="M128 390Q200 412 272 390" stroke="#F7D488" stroke-width="2.5" stroke-dasharray="7 6" fill="none"/>
+<path d="M140 262C160 292 240 292 260 262L266 286C240 314 160 314 134 286Z" fill="#F2A93B" stroke="#2B2233" stroke-width="4.5" stroke-linejoin="round"/><path class="rc-scarf" d="M150 282C142 304 136 316 122 326C142 330 160 318 168 298Z" fill="#F2A93B" stroke="#2B2233" stroke-width="4.5" stroke-linejoin="round"/><g fill="#FFF3D0"><circle cx="168" cy="291" r="4"/><circle cx="192" cy="294" r="4"/><circle cx="216" cy="294" r="4"/><circle cx="240" cy="291" r="4"/></g>
+<g class="rc-arm-l" transform="translate(134 300) rotate(24)"><g>
+<path d="M2 -20C-26 -22 -66 -18 -90 -14V14C-66 19 -26 22 2 20C18 16 18 -16 2 -20Z" fill="#7D7D92" stroke="#2B2233" stroke-width="4.5" stroke-linejoin="round"/>
+<path d="M2 -21C-16 -23 -36 -22 -52 -20V20C-36 23 -16 23 2 21C19 16 19 -16 2 -21Z" fill="url(#rc-fur)" stroke="#2B2233" stroke-width="4.5" stroke-linejoin="round"/>
+<rect x="-62" y="-23" width="17" height="46" rx="7" fill="#8E8FA4" stroke="#2B2233" stroke-width="4"/>
+<circle cx="-105" r="24" fill="#4A4152" stroke="#2B2233" stroke-width="4.5"/><ellipse cx="-95" cy="-20" rx="9.5" ry="11" fill="#4A4152" stroke="#2B2233" stroke-width="4" transform="rotate(-24 -95 -20)"/><path d="M-124 -7h12M-126 4h13" stroke="#2B2233" stroke-width="3" stroke-linecap="round" opacity=".55"/>
+</g></g><g class="rc-arm-r" transform="translate(266 300) rotate(-46)"><g transform="scale(-1 1)">
+<path d="M2 -20C-26 -22 -66 -18 -90 -14V14C-66 19 -26 22 2 20C18 16 18 -16 2 -20Z" fill="#7D7D92" stroke="#2B2233" stroke-width="4.5" stroke-linejoin="round"/>
+<path d="M2 -21C-16 -23 -36 -22 -52 -20V20C-36 23 -16 23 2 21C19 16 19 -16 2 -21Z" fill="url(#rc-fur)" stroke="#2B2233" stroke-width="4.5" stroke-linejoin="round"/>
+<rect x="-62" y="-23" width="17" height="46" rx="7" fill="#8E8FA4" stroke="#2B2233" stroke-width="4"/>
+<g transform="translate(-106 0) scale(-1 1)"><g class="rc-prop">
+<g class="rc-p" style="display:none" data-prop="wrench"><path d="M-9 34 V-46 C-30 -56 -32 -84 -14 -96 V-70 H14 V-96 C32 -84 30 -56 9 -46 V34 C9 46 -9 46 -9 34 Z" fill="#C9D4EC" stroke="#2B2233" stroke-width="5" stroke-linejoin="round"/></g>
+<g class="rc-p" style="display:none" data-prop="coin"><circle cy="-34" r="34" fill="#FFC83D" stroke="#2B2233" stroke-width="5"/><circle cy="-34" r="22" fill="none" stroke="#B97A12" stroke-width="4"/><path d="M0 -47 V-21" stroke="#B97A12" stroke-width="7" stroke-linecap="round"/></g>
+<g class="rc-p" style="display:none" data-prop="pad" transform="translate(-14 6) scale(1.7)"><path d="M-52 -34 C-52 -54 -34 -58 -20 -52 H20 C34 -58 52 -54 52 -34 L58 -4 C60 16 38 18 30 2 L24 -8 H-24 L-30 2 C-38 18 -60 16 -58 -4 Z" fill="#F4F2F8" stroke="#2B2233" stroke-width="5" stroke-linejoin="round"/><path d="M-32 -44 V-24 M-42 -34 H-22" stroke="#2B2233" stroke-width="7" stroke-linecap="round"/><circle cx="26" cy="-40" r="6" fill="#FF5A4F"/><circle cx="38" cy="-28" r="6" fill="#19C8A5"/></g>
+</g></g><circle cx="-105" r="24" fill="#4A4152" stroke="#2B2233" stroke-width="4.5"/><ellipse cx="-95" cy="-20" rx="9.5" ry="11" fill="#4A4152" stroke="#2B2233" stroke-width="4" transform="rotate(-24 -95 -20)"/><path d="M-124 -7h12M-126 4h13" stroke="#2B2233" stroke-width="3" stroke-linecap="round" opacity=".55"/>
+</g></g><g class="rc-head"><g class="rc-ear-l"><path d="M160 92C146 40 102 22 88 40C76 60 82 100 100 130Z" fill="url(#rc-fur)" stroke="#2B2233" stroke-width="5" stroke-linejoin="round"/><path d="M138 90C128 62 108 48 100 56C93 70 96 94 106 112Z" fill="#3E3444"/></g><g class="rc-ear-r"><path d="M240 92C254 40 298 22 312 40C324 60 318 100 300 130Z" fill="url(#rc-fur)" stroke="#2B2233" stroke-width="5" stroke-linejoin="round"/><path d="M262 90C272 62 292 48 300 56C307 70 304 94 294 112Z" fill="#3E3444"/></g>
+<path d="M200 70C262 68 304 104 312 158C330 172 340 190 344 208C328 206 320 208 314 212C318 224 318 234 316 244C302 236 292 236 284 238C262 266 230 276 200 276C170 276 138 266 116 238C108 236 98 236 84 244C82 234 82 224 86 212C80 208 72 206 56 208C60 190 70 172 88 158C96 104 138 68 200 70Z" fill="url(#rc-fur)" stroke="#2B2233" stroke-width="5.5" stroke-linejoin="round"/>
+<path d="M200 74C214 100 216 130 212 156H188C184 130 186 100 200 74Z" fill="#595568"/><path d="M184 146C156 118 110 118 88 160C96 172 176 172 184 146Z" fill="#F4F2F8"/><path d="M188 178C174 144 112 140 90 178C78 200 76 214 88 226C116 234 160 226 188 200Z" fill="#39303F"/><path d="M216 146C244 118 290 118 312 160C304 172 224 172 216 146Z" fill="#F4F2F8"/><path d="M212 178C226 144 288 140 310 178C322 200 324 214 312 226C284 234 240 226 212 200Z" fill="#39303F"/>
+<path d="M200 184C236 184 258 208 252 236C246 260 224 268 200 268C176 268 154 260 148 236C142 208 164 184 200 184Z" fill="#F4F2F8"/>
+<g stroke="#F4F2F8" stroke-width="5" stroke-linecap="round" opacity=".65"><path d="M82 206l-14 2M88 222l-14 8"/><path d="M318 206l14 2M312 222l14 8"/></g>
+<g class="rc-eyes"><g transform="translate(158 184)"><g class="rc-eye"><ellipse rx="25" ry="28" fill="#FFF" stroke="#140E1A" stroke-width="4"/>
+<g class="rc-pupil"><circle r="18.5" fill="#7A4A10"/><circle cy="3" r="15.5" fill="#F2A93B"/><ellipse cy="7.5" rx="10.5" ry="6.5" fill="#FFF" opacity=".3"/><circle r="9" fill="#120B1E"/><circle cx="-6.5" cy="-8" r="6.2" fill="#FFF"/><circle cx="6.5" cy="7.5" r="2.8" fill="#FFF"/></g>
+<path d="M-26 -6C-20 -34 20 -34 26 -6" stroke="#140E1A" stroke-width="6.5" fill="none" stroke-linecap="round"/></g></g><g transform="translate(242 184)"><g class="rc-eye"><ellipse rx="25" ry="28" fill="#FFF" stroke="#140E1A" stroke-width="4"/>
+<g class="rc-pupil"><circle r="18.5" fill="#7A4A10"/><circle cy="3" r="15.5" fill="#F2A93B"/><ellipse cy="7.5" rx="10.5" ry="6.5" fill="#FFF" opacity=".3"/><circle r="9" fill="#120B1E"/><circle cx="-6.5" cy="-8" r="6.2" fill="#FFF"/><circle cx="6.5" cy="7.5" r="2.8" fill="#FFF"/></g>
+<path d="M-26 -6C-20 -34 20 -34 26 -6" stroke="#140E1A" stroke-width="6.5" fill="none" stroke-linecap="round"/></g></g></g><g class="rc-joy" stroke="#FFF" stroke-width="8" fill="none" stroke-linecap="round" style="display:none"><path d="M135.5 190Q158 155 180.5 190"/><path d="M219.5 190Q242 155 264.5 190"/></g>
+<g stroke="#595568" stroke-width="8" fill="none" stroke-linecap="round"><path class="rc-brow-l" d="M-16 0Q0 -9 16 0" transform="translate(154 146) rotate(-4)"/><path class="rc-brow-r" d="M-16 0Q0 -9 16 0" transform="translate(246 146) rotate(4)"/></g>
+<path d="M182 206C184 196 216 196 218 206C218 218 206 226 200 226C194 226 182 218 182 206Z" fill="#2B2233"/><ellipse cx="193" cy="204" rx="7" ry="4" fill="#FFF" opacity=".65"/>
+<path class="rc-smile" d="M182 236Q191 248 200 237Q209 248 218 236" stroke="#2B2233" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<g class="rc-mouth" transform="translate(200 235)" style="display:none"><path d="M-22 -1Q0 5 22 -1Q19 34 0 37Q-19 34 -22 -1Z" fill="#64182E" stroke="#2B2233" stroke-width="4.5" stroke-linejoin="round"/><ellipse cy="27" rx="13" ry="8" fill="#FF7E90"/><path d="M-14 3Q0 7 14 3" stroke="#FFF" stroke-width="4.5" stroke-linecap="round" fill="none"/></g>
+<g transform="translate(200 104)"><path d="M-104 10Q0 -20 104 10" stroke="#4A2C22" stroke-width="17" fill="none" stroke-linecap="round"/><path d="M-104 7Q0 -23 104 7" stroke="#8A5A3E" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M-9 -7H9" stroke="#9C6A1C" stroke-width="11"/><g transform="translate(-31 -5) rotate(-7)"><circle r="27" fill="#E7B54A" stroke="#6B4413" stroke-width="4.5"/><circle r="18.5" fill="#7FF0D8" stroke="#6B4413" stroke-width="3.5"/><path d="M-11 -5A13 13 0 0 1 1 -12" stroke="#FFF" stroke-width="5" stroke-linecap="round" fill="none"/><path d="M4 11L12 2" stroke="#FFF" stroke-width="4" stroke-linecap="round" opacity=".6"/></g><g transform="translate(31 -5) rotate(7)"><circle r="27" fill="#E7B54A" stroke="#6B4413" stroke-width="4.5"/><circle r="18.5" fill="#7FF0D8" stroke="#6B4413" stroke-width="3.5"/><path d="M-11 -5A13 13 0 0 1 1 -12" stroke="#FFF" stroke-width="5" stroke-linecap="round" fill="none"/><path d="M4 11L12 2" stroke="#FFF" stroke-width="4" stroke-linecap="round" opacity=".6"/></g></g>
+</g>
+</g></svg></div></div></section>
+<article class="sec text">
+<h2>Quelle app ouvre quel fichier</h2>
+<div class="scroll" tabindex="0" role="region" aria-label="Fichier"><table><thead><tr><th scope="col">Fichier</th><th scope="col">Créé avec</th><th scope="col">App</th></tr></thead><tbody>
+<tr><td><code>.html</code></td><td>Twine et autres outils web</td><td>Sanagi</td></tr>
+<tr><td><code>.qsp</code></td><td>QSP</td><td>Sanagi</td></tr>
+<tr><td><code>.quest</code>, <code>.aslx</code>, <code>.asl</code>, <code>.cas</code></td><td>Quest 4 et 5</td><td>Sanagi</td></tr>
+<tr><td><code>.z3</code>, <code>.z5</code>, <code>.z8</code>, <code>.zblorb</code></td><td>Inform, jeux Infocom</td><td>Sanagi ou Frotz</td></tr>
+<tr><td><code>.ulx</code>, <code>.gblorb</code></td><td>Inform (Glulx)</td><td>Sanagi ou Frotz</td></tr>
+<tr><td><code>.hex</code></td><td>Hugo</td><td>Sanagi</td></tr>
+<tr><td><code>.gam</code>, <code>.t3</code></td><td>TADS</td><td>Frotz</td></tr>
+</tbody></table></div>
+<h2>Jouer à Zork</h2>
+<p>Le premier Zork est open source depuis 2025 : se le procurer est donc gratuit et légal.</p>
+<ol class="steps"><li>Installez Sanagi depuis l’App Store. C’est gratuit et sans compte.</li><li>Dans l’onglet <strong>Navigateur</strong>, ouvrez <a href="https://github.com/historicalsource/zork1">github.com/historicalsource/zork1</a>, puis le dossier COMPILED et le fichier <code>zork1.z3</code>.</li><li>Touchez <strong>View raw</strong>. Le fichier arrive dans <strong>Téléchargements</strong>, et vous pouvez toucher <strong>Jouer</strong>.</li></ol>
+<p>Tapez les commandes au clavier du téléphone, par exemple <em>open mailbox</em>. Sanagi retient où vous en êtes après chaque coup : fermez le jeu quand vous voulez et reprenez plus tard. Les commandes SAVE et RESTORE du jeu fonctionnent aussi.</p>
+<h2>Commencez par une histoire gratuite</h2>
+<ol class="steps"><li>Installez Sanagi depuis l’App Store. C’est gratuit et sans compte.</li><li>Ouvrez l’onglet <strong>Jeux</strong>. Les jeux viennent d’IFDB, la base de données de la fiction interactive, et chacun affiche sa note et sa durée.</li><li>Touchez un jeu, puis <strong>Télécharger</strong>. Il rejoint votre <strong>Bibliothèque</strong> et se joue sans internet.</li></ol>
+<p>La même liste se parcourt <a href="../../../fr/games/">sur ce site</a>. Presque toutes les histoires sont en anglais et créées avec Twine : on joue en touchant des choix au lieu de taper.</p>
+<div class="shots"><figure class="tall"><div class="ph tall"><img src="../../../assets/img/play.webp" width="560" height="1217" alt="Lumen Bay, notre histoire Twine gratuite" loading="lazy" decoding="async"></div><figcaption>Lumen Bay, notre histoire Twine gratuite</figcaption></figure><figure class="tall"><div class="ph tall"><img src="../../../assets/img/translate-en.webp" width="560" height="1217" alt="La traduction des jeux (Pro), sur une petite histoire à nous" loading="lazy" decoding="async"></div><figcaption>La traduction des jeux (Pro), sur une petite histoire à nous</figcaption></figure></div>
+<h2>Ouvrez votre propre fichier .qsp ou .quest</h2>
+<p>Touchez <strong>+</strong> dans la <strong>Bibliothèque</strong>, choisissez <strong>Depuis Fichiers</strong> et sélectionnez le fichier. Si le jeu a des images ou des sons dans des dossiers à côté, importez le zip ou le dossier entier. Certains jeux QSP proposent les images en téléchargement séparé. Sans elles, des parties de l’écran restent vides.</p>
+<h2>Ce qui ne marchera pas</h2>
+<ul class="dots-list"><li>Les jeux créés avec TADS ou ADRIFT. Pour TADS, utilisez Frotz.</li><li>Certains vieux jeux QSP, écrits pour la version 5.7 ou antérieure. Sanagi le vérifie et vous le dit.</li><li>Certains jeux plantent, tout simplement. Si c’est le cas du vôtre, envoyez son titre à <a href="mailto:sanagi.app@icloud.com">sanagi.app@icloud.com</a> et je regarderai.</li></ul>
+<h2>Sauvegardes</h2>
+<p>Chaque jeu garde ses propres sauvegardes sur votre iPhone. Pour en avoir une copie ailleurs, ouvrez <strong>Réglages → Sauvegardes dans le cloud</strong> et choisissez un dossier dans Fichiers, par exemple dans iCloud Drive. Les sauvegardes y sont copiées après chaque partie, et sur un autre iPhone ou iPad elles reviennent quand vous installez le même jeu.</p>
+<h2>Gardez tout le site, pas qu’un seul jeu</h2>
+<p>Dans l’onglet <strong>Jeux</strong>, touchez <strong>+</strong> et saisissez l’adresse d’un site de jeux que vous aimez. La plupart des sites avec une liste de jeux deviennent un rayon avec des jaquettes. Les jeux qui ne marcheront pas sont signalés avant le téléchargement, et Sanagi vous prévient quand une version plus récente sort. C’est gratuit.</p>
+<div class="shots"><figure class="tall"><div class="ph tall"><img src="../../../assets/img/sites-en.webp" width="560" height="1217" alt="Notre site de démo, Lantern Arcade, en rayon dans Sanagi" loading="lazy" decoding="async"></div><figcaption>Notre site de démo, Lantern Arcade, en rayon dans Sanagi</figcaption></figure></div>
+<h2>Questions</h2>
+<div class="faq"><details><summary>Existe-t-il un lecteur QSP pour iPhone ?</summary><p>Sanagi lit les jeux .qsp sur iPhone et iPad, hors ligne et gratuitement. Certains jeux écrits pour QSP 5.7 ou antérieur ne démarrent pas.</p></details><details><summary>Puis-je jouer à Zork sur iPhone ?</summary><p>Oui, gratuitement, dans Sanagi ou dans Frotz, une app d’un autre développeur. Les deux ouvrent son fichier d’histoire, .z3. Les étapes sont plus haut.</p></details><details><summary>Sanagi est-elle gratuite ?</summary><p>Oui. Trouver, télécharger et jouer est gratuit, sans publicité ni compte. Sanagi Pro est un achat facultatif qui ajoute Modifier le jeu, la traduction, la vitesse accélérée et d’autres icônes d’app.</p></details><details><summary>Sanagi peut-elle traduire une histoire ?</summary><p>Oui, les histoires Twine et autres histoires HTML, directement sur l’iPhone. Les jeux où l’on tape des commandes ne peuvent pas être traduits. La traduction est une fonction Pro et marche hors ligne une fois la langue téléchargée.</p></details><details><summary>Est-ce que ça marche sur iPad ?</summary><p>Oui, sur iPhone et iPad avec iOS 26 ou iPadOS 26 et plus récent.</p></details></div>
+<p class="cta "><a class="btn" href="https://apps.apple.com/app/apple-store/id6845595642?pt=128848143&amp;ct=web-textgames&amp;mt=8">Sanagi, gratuite sur l’App Store</a><span class="need">iPhone et iPad, iOS 26 ou plus</span></p><p class="note">Twine, QSP, Quest, Inform, Hugo, Zork et Frotz appartiennent à leurs auteurs et propriétaires respectifs, qui n’ont aucun lien avec Sanagi.</p></article>
+<section class="sec"><h2>Autres guides</h2>
+<ul class="gcards">
+<li><a class="gcard" data-tone="violet" href="../unity-pc-games-on-iphone/"><h3>Comment jouer sur iPhone aux jeux PC créés avec Unity</h3><p>Lancez la version Windows, Mac ou Linux sur votre téléphone, après avoir vérifié si elle marchera.</p></a></li>
+<li><a class="gcard" data-tone="mint" href="../godot-gamemaker-games-on-iphone/"><h3>Comment jouer sur iPhone aux jeux PC Godot et GameMaker</h3><p>Lancez le téléchargement PC habituel sur votre téléphone, après avoir vérifié s’il marchera.</p></a></li>
+<li><a class="gcard" data-tone="coral" href="../renpy-on-iphone/"><h3>Comment jouer aux jeux Ren'Py sur iPhone</h3><p>Lancez la version PC d’un roman visuel, sans ordinateur.</p></a></li>
+<li><a class="gcard" data-tone="sun" href="../rpg-maker-mv-mz-on-iphone/"><h3>Comment jouer aux jeux RPG Maker sur iPhone</h3><p>MV, MZ, VX Ace, VX et XP : le zip PC, une manette à l’écran, et comment savoir lequel vous avez.</p></a></li>
+<li><a class="gcard" data-tone="sky" href="../twine-html-games-on-iphone/"><h3>Comment jouer hors ligne aux jeux Twine et HTML sur iPhone</h3><p>Ouvrez un .html ou un zip téléchargé, et ne perdez plus vos sauvegardes.</p></a></li>
+<li><a class="gcard" data-tone="mint" href="../joiplay-alternative-for-iphone/"><h3>Existe-t-il un JoiPlay pour iPhone ?</h3><p>Non, il n’existe que sur Android. Voici ce qui marche sur iPhone, moteur par moteur.</p></a></li>
+<li><a class="gcard" data-tone="sun" href="../flash-games-on-iphone/"><h3>Comment jouer aux jeux Flash sur iPhone</h3><p>Lancez un vieux fichier .swf hors ligne, ou découvrez pourquoi il ne démarre pas.</p></a></li>
+</ul>
+</section>
+</main>
+<footer class="foot">
+<div class="foot-in"><p class="foot-brand"><img src="../../../assets/img/icon.webp" width="40" height="40" alt="" loading="lazy">Sanagi</p>
+<nav aria-label="Sanagi"><a href="../../../fr/features/">Fonctions</a><a href="../../../fr/engines/">Moteurs</a><a href="../../../fr/pro/">Pro et prix</a><a href="../../../fr/games/">Jeux gratuits</a><a href="../../../fr/guides/">Guides</a><a href="../../../fr/support/">Aide</a><a href="../../../privacy/" hreflang="en">Confidentialité (English)</a><a href="mailto:sanagi.app@icloud.com">sanagi.app@icloud.com</a></nav>
+<nav class="tongues" aria-label="Langue"><a href="../../../guides/text-adventures-on-iphone/" hreflang="en" lang="en">English</a><a href="../../../ru/guides/text-adventures-on-iphone/" hreflang="ru" lang="ru">Русский</a><a href="../../../uk/guides/text-adventures-on-iphone/" hreflang="uk" lang="uk">Українська</a><a href="../../../de/guides/text-adventures-on-iphone/" hreflang="de" lang="de">Deutsch</a><a href="../../../es/guides/text-adventures-on-iphone/" hreflang="es" lang="es">Español</a><a href="../../../fr/guides/text-adventures-on-iphone/" hreflang="fr" lang="fr" aria-current=true>Français</a><a href="../../../it/guides/text-adventures-on-iphone/" hreflang="it" lang="it">Italiano</a><a href="../../../pt/guides/text-adventures-on-iphone/" hreflang="pt-BR" lang="pt-BR">Português</a><a href="../../../vi/guides/text-adventures-on-iphone/" hreflang="vi" lang="vi">Tiếng Việt</a><a href="../../../ja/guides/text-adventures-on-iphone/" hreflang="ja" lang="ja">日本語</a><a href="../../../ko/guides/text-adventures-on-iphone/" hreflang="ko" lang="ko">한국어</a><a href="../../../zh-hans/guides/text-adventures-on-iphone/" hreflang="zh-Hans" lang="zh-Hans">简体中文</a><a href="../../../zh-hant/guides/text-adventures-on-iphone/" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a></nav>
+<p class="marks">Sanagi n’est ni sponsorisée par Unity Technologies ou ses sociétés affiliées, ni affiliée à celles-ci. Unity est une marque ou une marque déposée d’Unity Technologies ou de ses sociétés affiliées aux États-Unis et ailleurs. Sanagi n’est pas non plus affiliée à Epic Games, à la Godot Foundation ni aux créateurs de GameMaker, de RPG Maker et d’autres moteurs, ni approuvée par eux. Unreal est une marque ou une marque déposée d’Epic Games, Inc. aux États-Unis et ailleurs. Apple, iPhone, iPad et App Store sont des marques d’Apple Inc. Tous les noms appartiennent à leurs propriétaires.</p></div>
+</footer>
+<script src="../../../assets/from.js" defer></script>
+<script src="../../../assets/pages.js" defer></script>
+</body>
+</html>

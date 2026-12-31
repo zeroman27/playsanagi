@@ -1,3 +1,5 @@
 # False positives: a message of the SugarCube story format inside our demo game, not a key.
 42c96596e3df90e62bf653041bce52e1da0031cb:demo/arcade/lumen-bay/index.html:generic-api-key:2986
 bfb1c368253eec03a4702da8b503d3e9a847c686:demo/lumen-bay/index.html:generic-api-key:2986
+3c7f73123ac7a3279a826d63ce83b68cb9c239d5:demo/arcade/lumen-bay/index.html:generic-api-key:2988
+3c7f73123ac7a3279a826d63ce83b68cb9c239d5:demo/lumen-bay/index.html:generic-api-key:2988

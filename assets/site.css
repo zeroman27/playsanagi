@@ -1,0 +1,80 @@
+/* playsanagi.com — общее: цвета, буквы, шапка, кнопки, подвал. Контур и краски — от енота. */
+:root {
+  --ink: #2b2233; --paper: #fff6e6; --white: #fffdf8; --sun: #ffc83d; --violet: #6a3df0; --mint: #22cfa9; --coral: #ff6b57;
+  --sky: #63bdff; --night: #17132f; --line: 2.5px;
+  --round: ui-rounded, "SF Pro Rounded", system-ui, sans-serif;
+  --text: -apple-system, system-ui, "Segoe UI", Roboto, sans-serif;
+  color-scheme: light;
+}
+*, ::before, ::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-padding-top: 88px; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 500 18px/1.5 var(--text); -webkit-font-smoothing: antialiased; }
+img, svg { display: block; max-width: 100%; }
+a { color: inherit; }
+h1, h2, h3, .big, .brand, .btn, .get { font-family: var(--round); }
+h1, h2, .big { font-weight: 900; letter-spacing: -.025em; line-height: 1.02; margin: 0; text-wrap: balance; }
+h1, h2, h3, .lead, .btn { overflow-wrap: break-word; }
+h3 { font-weight: 800; line-height: 1.15; margin: 0; letter-spacing: -.01em; }
+p { margin: 0; text-wrap: pretty; }
+:focus-visible { outline: 3px solid var(--violet); outline-offset: 3px; border-radius: 10px; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.skip { position: fixed; left: 12px; top: -80px; z-index: 60; background: var(--ink); color: #fff; padding: 12px 18px; border-radius: 14px; }
+.skip:focus { top: 12px; }
+
+/* Шапка: одна плашка, кнопка загрузки всегда под рукой */
+.bar { position: fixed; z-index: 50; top: max(10px, env(safe-area-inset-top)); left: max(12px, env(safe-area-inset-left)); right: max(12px, env(safe-area-inset-right));
+  display: flex; align-items: center; gap: 6px; height: 54px; padding: 0 7px 0 9px; margin: 0 auto; max-width: 1240px;
+  background: var(--white); border: var(--line) solid var(--ink); border-radius: 20px; box-shadow: 0 4px 0 var(--ink); }
+.brand { display: flex; align-items: center; gap: 9px; font-weight: 900; font-size: 20px; text-decoration: none; margin-right: auto; letter-spacing: -.02em; }
+.brand img { border-radius: 9px; }
+.links { display: none; }
+.links a, .menu nav a { font: 600 16px/1.2 var(--text); text-decoration: none; }
+.get { flex: none; background: var(--violet); color: #fff; font-weight: 800; font-size: 16px; text-decoration: none; padding: 9px 16px 10px; border-radius: 13px; }
+.menu summary { list-style: none; width: 44px; height: 40px; display: grid; place-items: center; cursor: pointer; border-radius: 12px; }
+.menu summary::-webkit-details-marker { display: none; }
+.menu i, .menu i::before { display: block; width: 20px; height: 3px; border-radius: 3px; background: var(--ink); transition: transform .2s; }
+.menu i { transform: translateY(-4px); }
+.menu i::before { content: ""; transform: translateY(8px); }
+.menu[open] i { transform: rotate(45deg); }
+.menu[open] i::before { transform: rotate(-90deg); }
+.menu nav { position: absolute; right: -2px; left: -2px; top: 60px; display: grid; background: var(--white); border: var(--line) solid var(--ink); border-radius: 20px; padding: 10px; box-shadow: 0 4px 0 var(--ink);
+  max-height: calc(100svh - 90px); overflow: auto; }
+.menu nav a { padding: 13px 14px; border-radius: 12px; font-size: 18px; }
+.menu nav a[aria-current], .lang nav a[aria-current] { background: var(--sun); }
+.lang summary { list-style: none; width: 40px; height: 40px; display: grid; place-items: center; cursor: pointer; border-radius: 12px; }
+.lang summary::-webkit-details-marker { display: none; }
+.lang[open] summary { background: var(--sun); }
+.lang nav { position: absolute; right: -2px; left: -2px; top: 60px; display: grid; grid-template-columns: 1fr 1fr; background: var(--white); border: var(--line) solid var(--ink); border-radius: 20px; padding: 8px; box-shadow: 0 4px 0 var(--ink); max-height: calc(100svh - 90px); overflow: auto; }
+.lang nav a { padding: 11px 12px; border-radius: 12px; font: 600 16px/1.2 var(--text); text-decoration: none; }
+@media (hover: hover) { .lang summary:hover, .lang nav a:hover:not([aria-current]) { background: #f3e9d6; } }
+@media (min-width: 1160px) {
+  .bar { height: 60px; padding: 0 9px 0 12px; border-radius: 22px; }
+  .links { display: flex; gap: 2px; margin-right: 6px; }
+  .links a { padding: 9px clamp(7px, .9vw, 12px); border-radius: 12px; white-space: nowrap; }
+  .links a:hover { background: #f3e9d6; }
+  .links a[aria-current] { background: var(--sun); }
+  .menu { display: none; }
+  .lang { position: relative; margin-right: 6px; } .lang nav { left: auto; right: 0; top: 57px; width: 300px; }
+}
+@media (max-width: 350px) { .brand { font-size: 0; } }
+
+/* Японский и китайский переносим только там, где отметил переводчик, корейский — по пробелам */
+:is(:lang(ja), :lang(zh)) :is(h1, h2, h3, .big, .btn) { word-break: keep-all; overflow-wrap: anywhere; letter-spacing: 0; }
+:lang(ko) { word-break: keep-all; overflow-wrap: anywhere; }
+
+.btn { display: inline-block; background: var(--ink); color: #fff; font-weight: 800; font-size: 18px; line-height: 1.2; text-decoration: none; padding: 16px 24px 17px; border-radius: 18px; transition: transform .15s; }
+.btn:active { transform: translateY(3px); }
+@media (hover: hover) { .btn:hover, .get:hover { transform: translateY(-2px); } .get { transition: transform .15s; } }
+.need { display: block; font-size: 15px; margin-top: 9px; }
+
+.foot { background: var(--ink); color: #f1e9dc; padding: 56px max(22px, env(safe-area-inset-right)) calc(40px + env(safe-area-inset-bottom)) max(22px, env(safe-area-inset-left)); position: relative; }
+.foot-in { max-width: 1100px; margin: 0 auto; }
+.foot-brand { display: flex; align-items: center; gap: 12px; font: 900 26px/1 var(--round); }
+.foot-brand img { border-radius: 11px; }
+.foot nav { display: flex; flex-wrap: wrap; gap: 4px 22px; margin: 26px 0 30px; }
+.foot nav a { text-decoration: none; padding: 8px 0; }
+.foot .tongues { margin-top: -8px; padding-top: 18px; border-top: 1px solid rgb(255 255 255 / .16); gap: 2px 20px; font-size: 16px; } .foot .tongues a[aria-current] { color: var(--sun); }
+.foot nav a:hover { text-decoration: underline; }
+.foot .marks { font-size: 13px; line-height: 1.5; color: #bcb1bf; max-width: 90ch; }
+.foot :focus-visible { outline-color: var(--sun); }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
