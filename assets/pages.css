@@ -6,7 +6,7 @@ main { overflow-x: clip; }
 
 /* Шапка: енот стоит за краем цветного поля и машет, пока читаете */
 .hi { background: var(--c); border-bottom: var(--line) solid var(--ink); padding: calc(max(10px, env(safe-area-inset-top)) + 84px) max(20px, env(safe-area-inset-right)) 0 max(20px, env(safe-area-inset-left)); overflow: hidden; }
-.hi[data-tone=violet] { --c: #a78bff; } .hi[data-tone=mint] { --c: #4fe0bd; } .hi[data-tone=coral] { --c: #ff8f7e; } .hi[data-tone=sky] { --c: #7cc8ff; } .hi[data-tone=paper] { --c: #ffdf9e; }
+:is(.hi[data-tone=violet], body:has(.hi[data-tone=violet])) { --c: #a78bff; } :is(.hi[data-tone=mint], body:has(.hi[data-tone=mint])) { --c: #4fe0bd; } :is(.hi[data-tone=coral], body:has(.hi[data-tone=coral])) { --c: #ff8f7e; } :is(.hi[data-tone=sky], body:has(.hi[data-tone=sky])) { --c: #7cc8ff; } :is(.hi[data-tone=paper], body:has(.hi[data-tone=paper])) { --c: #ffdf9e; }
 .hi-in { max-width: 1120px; margin: 0 auto; display: grid; grid-template-columns: minmax(0, 1fr); justify-items: center; }
 .hi-text { width: 100%; }
 .hi h1 { font-size: clamp(38px, 11vw, 60px); overflow-wrap: break-word; } @media (max-width: 350px) { .hi h1 { hyphens: auto; font-size: 34px; } }

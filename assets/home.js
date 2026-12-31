@@ -262,7 +262,7 @@
         flips.forEach((f, i) => f.classList.toggle('done', p > 0.1 + i * 0.055));
         T(scan, 0, mix(-4, 40, seg(p, 0.08, 0.38))); scan.style.opacity = hold(p, 0.06, 0.09, 0.36, 0.4);
         bubs.forEach((b, i) => { const k = go(p, 0.05 + i * 0.05, 0.14 + i * 0.05, back) * (1 - go(p, 0.44, 0.5)); T(b, wave(t, 0.13 + i * 0.03) * 0.5, wave(t, 0.17 + i * 0.02) * 0.8, wave(t, 0.1) * 5, k); });
-        const gone = go(p, 0.45, 0.57, inn); T(phone, 60 * gone, -80 * gone, 24 * gone, 1);
+        const gone = go(p, 0.45, 0.57, inn); T(phone, 66 * gone, -8 * gone, 24 * gone, 1);
         const gear = p < 0.55 ? -1 : p < 0.71 ? 0 : p < 0.85 ? 1 : 2;
         if (gear !== set) { set = gear; gears.forEach((g, i) => { g.classList.toggle('on', i === gear); g.classList.toggle('past', i < gear); }); }
         d += dt * [0, 7, 17, 40][gear + 1] * u + 0; const s2 = d + p * 60 * u;
@@ -358,10 +358,10 @@
   };
 
   const measure = () => {
-    vh = scenes[0]?.stage.offsetHeight || innerHeight;
+    vh = scenes[0]?.stage.clientHeight || innerHeight;
     for (const s of scenes) {
       const e = s.el.getBoundingClientRect(), v = s.stage.getBoundingClientRect(), a = s.art.getBoundingClientRect();
-      s.top = e.top + scrollY; s.range = Math.max(1, s.el.offsetHeight - s.stage.offsetHeight);
+      s.top = e.top + scrollY; s.range = Math.max(1, s.el.offsetHeight - s.stage.clientHeight);
       s.u = a.width / 40; s.x = a.left - v.left; s.y = a.top - v.top; s.p = -1;
     }
     if (rc && mode === 'live') { rc.unit = Math.max(...scenes.map((s) => s.u)); rc.svg.style.width = rc.unit * 20 + 'px'; rc.svg.style.height = rc.unit * 25 + 'px'; }
@@ -404,6 +404,12 @@
       let b = 0; while (b < s.beats.length - 1 && p >= s.beats[b + 1]) b++;
       setBeat(s, ys > s.top - vh * 0.45 ? b : -1);
     }
+    // Низ сцены под полосой адреса Safari: подкладка начинается с середины окна и спрятана за экраном сцены.
+    // Запас в пол-окна — на быстрый бросок: прокрутка в Safari обгоняет скрипт. Между сценами — ровно там, где пол.
+    for (const s of scenes) if (s.under) {
+      const q = y - s.top, u = `translate3d(0,${Math.round(clamp(q, 0, s.range) + (q >= 0 && q <= s.range ? innerHeight / 2 : vh * 0.86))}px,0)`;
+      if (s.low !== u) s.under.style.transform = s.low = u;
+    }
     // Енот: внутри сцены — её позы, между сценами — прыжок из одной в другую.
     const i = sceneAt(ys), s = scenes[i], n = scenes[i + 1], end = s.top + s.range;
     let P, x, yy, k;
@@ -421,7 +427,7 @@
     const now = ys > end + vh * 0.5 && n ? i + 1 : i;
     if (now !== active) {
       active = now; const c = scenes[now];
-      document.body.style.backgroundColor = c.bg; root.dataset.tone = c.tone;
+      root.dataset.tone = c.tone;
       dots.forEach((d, j) => (j === now ? d.setAttribute('aria-current', 'true') : d.removeAttribute('aria-current')));
     }
   };
@@ -433,7 +439,8 @@
     if (mode === want) return;
     mode = want; root.classList.toggle('still', mode === 'still'); root.classList.toggle('live', mode === 'live');
     if (!scenes.length) scenes = els.map((el) => {
-      const s = { el, stage: $('.stage', el), art: $('.art', el), texts: $$('.beat', el), bg: getComputedStyle(el).backgroundColor, tone: el.dataset.tone };
+      const s = { el, stage: $('.stage', el), art: $('.art', el), texts: $$('.beat', el), tone: el.dataset.tone };
+      if (getComputedStyle(el).getPropertyValue('--low')) el.prepend(s.under = Object.assign(document.createElement('i'), { className: 'under' }));
       s.T = mover(s); s.u = s.art.getBoundingClientRect().width / 40;
       return Object.assign(s, SCENES[el.id](el));
     });

@@ -8,7 +8,12 @@
 }
 *, ::before, ::after { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-padding-top: 88px; }
-body { margin: 0; background: var(--paper); color: var(--ink); font: 500 18px/1.5 var(--text); -webkit-font-smoothing: antialiased; }
+/* Фон body виден только за краями страницы: под полосами Safari на iPhone и когда страницу тянут за край.
+   Сверху — цвет первого экрана, на дне — цвет подвала. Бумажный фон самой страницы — у main. */
+@keyframes ends { 50% { background-color: var(--c, var(--sun)); } 51%, 100% { background-color: var(--ink); } }
+@supports (animation-timeline: scroll()) { body { animation: ends linear both; animation-timeline: scroll(); } }
+main { display: flow-root; background: var(--paper); }
+body { margin: 0; background: var(--c, var(--sun)); color: var(--ink); font: 500 18px/1.5 var(--text); -webkit-font-smoothing: antialiased; }
 img, svg { display: block; max-width: 100%; }
 a { color: inherit; }
 h1, h2, h3, .big, .brand, .btn, .get { font-family: var(--round); }
@@ -77,4 +82,4 @@ p { margin: 0; text-wrap: pretty; }
 .foot nav a:hover { text-decoration: underline; }
 .foot .marks { font-size: 13px; line-height: 1.5; color: #bcb1bf; max-width: 90ch; }
 .foot :focus-visible { outline-color: var(--sun); }
-@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } :not(body) { animation: none !important; } }
