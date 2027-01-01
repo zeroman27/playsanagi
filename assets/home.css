@@ -73,9 +73,6 @@
   .dots a::before { content: ""; display: block; width: 12px; height: 12px; border-radius: 9px; background: var(--white); border: var(--line) solid var(--ink); transition: height .3s; }
   .dots a[aria-current]::before { height: 34px; background: var(--violet); }
 }
-.hint { display: none; }
-.live .hint { display: block; position: absolute; z-index: 5; left: 50%; bottom: calc(var(--L, 100lvh) - var(--S, 100svh) + 8px); width: 30px; height: 30px; margin-left: -15px; animation: nod 1.6s infinite; }
-@keyframes nod { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(7px); } }
 
 /* Телефон */
 .phone { background: #0d0a14; border: .45em solid var(--ink); border-radius: 3.1em; overflow: hidden; box-shadow: inset 0 0 0 .35em #0d0a14, .7em .9em 0 rgb(43 34 51 / .22); }
@@ -84,7 +81,7 @@
 .phone.wide { border-radius: 2.8em; } .phone.wide > .screen { border-radius: 2.1em; }
 
 /* 1. Компьютер → iPhone */
-#hero { --bg: var(--sun); --low: #f7a823; --len: 3.4; }
+#hero { --bg: var(--sun); --low: #f7a823; --len: 2.8; }
 #hero .art { --ah: 39.6; --at: 4.9; }
 #hero .view { padding-bottom: 30px; }
 .floor { position: absolute; left: -20%; right: -20%; height: 26%; bottom: 0; background: #f7a823; border-radius: 50% 50% 0 0 / 34% 34% 0 0; }
@@ -102,8 +99,15 @@
 .pc-foot { left: 3.6em; top: 18.9em; width: 15.8em; height: 3.3em; background: #f6ead3; border: .45em solid var(--ink); border-radius: 1em; }
 .cable { left: 0; top: 0; width: 40em; height: 44em; overflow: visible; }
 .hero-phone { left: 4.4em; top: 27.2em; width: 34.6em; height: 16.6em; }
-.hero-splash { inset: 0; display: grid; place-items: center; }
+.hero-splash { inset: 0; display: flex; align-items: center; justify-content: center; gap: 2em; }
 .hero-splash img { width: 6.4em; height: 6.4em; border-radius: 1.5em; }
+.hero-fly, .hero-cue { display: none; }
+.live .hero-fly { display: block; left: 6.1em; top: 6.6em; width: 18.9em; height: 11.4em; object-fit: cover; border: .4em solid var(--ink); border-radius: 1.1em; }
+.live .hero-cue { display: grid; justify-items: center; color: var(--white); }
+.hero-cue b { font: 800 2.7em/1.1 var(--round); margin-bottom: .3em; white-space: nowrap; }
+.hero-cue i { width: 1.9em; height: 1.9em; margin-top: -.5em; border: solid var(--mint); border-width: 0 .55em .55em 0; border-radius: .2em; transform: rotate(45deg); animation: cue 1.2s infinite; }
+.hero-cue i:nth-of-type(2) { animation-delay: .15s; } .hero-cue i:nth-of-type(3) { animation-delay: .3s; }
+@keyframes cue { 0%, 70%, 100% { opacity: .4; } 30% { opacity: 1; } }
 .rays { left: -14em; top: 1.6em; width: 68em; height: 68em; border-radius: 50%; opacity: 0; background: repeating-conic-gradient(#fff3c4 0 12deg, transparent 12deg 30deg); -webkit-mask: radial-gradient(closest-side, #000 20%, transparent); mask: radial-gradient(closest-side, #000 20%, transparent); }
 .star { left: 18.6em; top: 33.6em; width: 3.2em; height: 3.2em; opacity: 0; }
 

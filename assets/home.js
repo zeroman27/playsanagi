@@ -89,47 +89,49 @@
   // MARK: Сцены. Координаты — «клетки» рисунка: он 40×44, размер клетки зависит от экрана.
   const SCENES = {};
 
-  // 1. Компьютер отдаёт игру телефону.
+  // 1. Игра вылетает из компьютера и падает в телефон. Двигаться начинает с первой же точки прокрутки:
+  // пока на экране ничего не меняется, человек думает, что страница не листается.
   SCENES.hero = (el) => {
-    const pc = $('.pc', el), pcImg = $('.pc-img', el), glow = $('.pc-glow', el), phone = $('.hero-phone', el), shot = $('.hero-shot', el), splash = $('.hero-splash', el);
-    const cable = $('.cable', el), line = $('.cable-line', el), lumps = $$('.lump', el), rays = $('.rays', el), stars = $$('.star', el);
+    const pc = $('.pc', el), pcImg = $('.pc-img', el), glow = $('.pc-glow', el), phone = $('.hero-phone', el), shot = $('.hero-shot', el);
+    const fly = $('.hero-fly', el), cue = $('.hero-cue', el), cable = $('.cable', el), line = $('.cable-line', el), lumps = $$('.lump', el), rays = $('.rays', el), stars = $$('.star', el);
     const len = line.getTotalLength(), pts = Array.from({ length: 61 }, (_, i) => line.getPointAtLength((len * i) / 60));
     const at = (k) => { const f = clamp(k) * 60, i = Math.min(59, Math.floor(f)); return [mix(pts[i].x, pts[i + 1].x, f - i), mix(pts[i].y, pts[i + 1].y, f - i)]; };
     return {
-      still: 0.5, beats: [0, 0.55],
+      still: 0.34, beats: [0, 0.34],
       keys: chain([
         [0, { x: 32.6, y: 27.3, s: 0.66, l: 24, r: -62, look: -0.2, wave: 1 }],
-        [0.07, { r: -66, l: 20, look: -1, prop: 'wrench', talk: 0 }],
-        [0.13, { r: -96, rot: 5, look: -1 }],
-        [0.17, { r: -8, rot: -7, look: -1, down: 0.3 }],
-        [0.3, { r: -20, rot: 0, look: -0.6, down: 0.9 }],
-        [0.42, { r: -40, look: -0.5, down: 1 }],
-        [0.47, { r: -118, l: 118, look: 0, down: 0, joy: true, prop: undefined, hop: 3 }],
-        [0.56, { r: -40, l: 60, look: -1, prop: undefined }],
-        [0.61, { x: 29.5, l: 8, rot: -13, look: -1 }],
-        [0.66, { x: 27, l: 30, rot: 4, look: -1 }],
-        [0.8, { x: 20, y: 17.6, l: 116, r: -116, rot: 0, look: 0, joy: true, hop: 4 }],
+        [0.03, { x: 30.4, rot: -19, l: 66, r: -112, look: -1, ease: out }],
+        [0.075, { x: 33, rot: 7, l: 112, r: -112, look: -0.8, joy: true, hop: 2.4 }],
+        [0.19, { x: 32.6, rot: -4, l: 48, r: -70, look: -0.9, down: 1 }],
+        [0.27, { l: 118, r: -118, rot: 0, look: 0, down: 0, joy: true, hop: 4.5 }],
+        [0.36, { r: -40, l: 60, look: -1 }],
+        [0.41, { x: 29.5, l: 8, rot: -13, look: -1 }],
+        [0.46, { x: 27, l: 30, rot: 4, look: -1 }],
+        [0.62, { x: 20, y: 17.6, l: 116, r: -116, rot: 0, look: 0, joy: true, hop: 4 }],
         [1, { x: 20, y: 17.6, l: 124, r: -124, joy: true }],
       ]),
       update(p, { T, t }) {
-        const suck = go(p, 0.15, 0.27, inn), kick = go(p, 0.6, 0.78, inn), rise = go(p, 0.66, 0.84);
-        T(pcImg, 9 * suck, 4 * suck, 24 * suck, 1 - suck); pcImg.style.opacity = suck < 1 ? 1 : 0;
-        glow.style.opacity = hold(p, 0.12, 0.17, 0.26, 0.34);
-        T(pc, -17 * kick, -20 * kick + 78 * kick * kick, -95 * kick, 1); pc.style.opacity = kick < 1 ? 1 : 0;
-        cable.style.opacity = 1 - go(p, 0.56, 0.62);
+        const pop = go(p, 0, 0.045, out), fall = seg(p, 0.03, 0.2) ** 1.7, kick = go(p, 0.4, 0.57, inn), rise = go(p, 0.46, 0.64);
+        // Пока не листают, игра сама рвётся из монитора.
+        const itch = (1 - pop) * Math.max(0, Math.sin(t * 2.6)) ** 3;
+        T(fly, 6.15 * fall, mix(1.5 * pop, 24, fall), (-9 * pop - 2.5 * itch) * (1 - fall) + Math.sin(fall * Math.PI) * 20, 1 + 0.3 * pop + 0.1 * fall + 0.06 * itch);
+        fly.style.opacity = 1 - seg(p, 0.2, 0.215); pcImg.style.opacity = p > 0 ? 0 : 1;
+        glow.style.opacity = hold(p, 0, 0.012, 0.03, 0.09);
+        const jolt = hold(p, 0, 0.03, 0.04, 0.12);
+        T(pc, -17 * kick - 0.5 * jolt, -20 * kick + 78 * kick * kick, -95 * kick - 7 * jolt + jolt * wave(p, 45) * 1.6, 1); pc.style.opacity = kick < 1 ? 1 : 0;
+        cable.style.opacity = 1 - go(p, 0.36, 0.42);
         lumps.forEach((c, i) => {
-          const k = seg(p, 0.2 + i * 0.03, 0.36 + i * 0.03), [x, y] = at(k);
+          const k = seg(p, 0.005 + i * 0.022, 0.11 + i * 0.022), [x, y] = at(k);
           c.setAttribute('transform', `translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(${(Math.sin(k * Math.PI) ** 0.5 || 0).toFixed(3)})`);
         });
-        const wake = go(p, 0.34, 0.47, back);
-        shot.style.opacity = seg(p, 0.34, 0.37); T(shot, 0, 0, 0, mix(0.2, 1, wake));
-        T(splash, 0, 0, 0, 1 + hold(p, 0.3, 0.36, 0.36, 0.42) * 0.3);
-        const buzz = hold(p, 0.24, 0.3, 0.36, 0.44) * wave(p, 90) * 0.12;
-        T(phone, buzz, -9.8 * rise, mix(0, -3, rise) + wave(t, 0.12) * 0.8 * rise, mix(1, 1.05, rise));
-        T(rays, 0, -9.8 * rise, p * 60 + t * 3, mix(0.3, 1, go(p, 0.4, 0.56, out)));
-        rays.style.opacity = go(p, 0.38, 0.48);
+        cue.style.opacity = 1 - go(p, 0.02, 0.07);
+        const wake = go(p, 0.195, 0.28, back), thud = hold(p, 0.19, 0.207, 0.21, 0.28);
+        shot.style.opacity = seg(p, 0.195, 0.21); T(shot, 0, 0, 0, mix(0.72, 1, wake));
+        T(phone, 0, 1.5 * thud - 9.8 * rise, mix(0, -3, rise) + wave(t, 0.12) * 0.8 * rise + thud * wave(p, 40) * 2, mix(1, 1.05, rise));
+        T(rays, -6 * (1 - fall), -23 * (1 - fall) - 9.8 * rise, p * 190 + t * 3, mix(0.25, 1, go(p, 0, 0.07, out)));
+        rays.style.opacity = go(p, 0, 0.03, out);
         stars.forEach((s, i) => {
-          const k = go(p, 0.42 + rnd(i) * 0.06, 0.6 + rnd(i + 5) * 0.2, out), a = (TAU * i) / stars.length + 0.4, d = 12 + rnd(i + 9) * 9;
+          const k = go(p, 0.2 + rnd(i) * 0.03, 0.36 + rnd(i + 5) * 0.18, out), a = (TAU * i) / stars.length + 0.4, d = 12 + rnd(i + 9) * 9;
           T(s, Math.cos(a) * d * k * 1.1, Math.sin(a) * d * k - 9.8 * rise, p * 200 * (i % 2 ? 1 : -1), k * (0.6 + rnd(i + 2) * 0.7)); s.style.opacity = k > 0.02 ? 1 : 0;
         });
       },
